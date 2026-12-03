@@ -91,7 +91,11 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
+<<<<<<< HEAD
         python-version: ["3.10", "3.11"]  # TODO: Switch back to latest supported Python when https://github.com/networktocode/pyntc/issues/351 is completed
+=======
+        python-version: ["3.11", "3.14"]
+>>>>>>> 26c4847 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
     env:
       INVOKE_PYNTC_PYTHON_VER: "${{ matrix.python-version }}"
     steps:
@@ -127,7 +131,11 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
+<<<<<<< HEAD
         python-version: ["3.10", "3.11"]  # TODO: Re-enable Python 3.12 and 3.13 when https://github.com/networktocode/pyntc/issues/351 is completed
+=======
+        python-version: ["3.11", "3.14"]
+>>>>>>> 26c4847 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
     runs-on: "ubuntu-latest"
     env:
       INVOKE_PYNTC_PYTHON_VER: "${{ matrix.python-version }}"

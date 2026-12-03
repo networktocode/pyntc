@@ -23,7 +23,11 @@
             "pull_request_strategy": "update-or-create",
             "post_actions": [],
             "draft": false,
+<<<<<<< HEAD
             "baked_commit_ref": "a5653fa42d5aaf2850cdfeb63eabe9e7dc7f04ad",
+=======
+            "baked_commit_ref": "5b462d9e72c442ab46681e05fc09568000ffa240",
+>>>>>>> 26c4847 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
             "drift_managed_branch": "develop"
         }
     }
