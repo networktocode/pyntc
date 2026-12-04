@@ -17,19 +17,11 @@ A Python library that is a SDK to simplify common workflows for Network Devices.
 
 ## Documentation
 
-<<<<<<< HEAD
-Full web-based HTML documentation for this library can be found over on the [Pyntc Docs](https://pyntc.readthedocs.io) website:
-
-- [User Guide](https://pyntc.readthedocs.io/en/latest/user/lib_overview/) - Overview, Using the library, Getting Started.
-- [Administrator Guide](https://pyntc.readthedocs.io/en/latest/admin/install/) - How to Install, Configure, Upgrade, or Uninstall the library.
-- [Developer Guide](https://pyntc.readthedocs.io/en/latest/dev/contributing/) - Extending the library, Code Reference, Contribution Guide.
-=======
 Full documentation for this library can be found over on the [Pyntc Docs](https://pyntc.readthedocs.io/en/latest/) website:
 
 - [User Guide](https://pyntc.readthedocs.io/en/latest/user/lib_overview/) - Overview, Using the Library, Getting Started.
 - [Administrator Guide](https://pyntc.readthedocs.io/en/latest/admin/install/) - How to Install, Configure, Upgrade, or Uninstall the Library.
 - [Developer Guide](https://pyntc.readthedocs.io/en/latest/dev/contributing/) - Extending the Library, Code Reference, Contribution Guide.
->>>>>>> 26c4847 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 - [Release Notes / Changelog](https://pyntc.readthedocs.io/en/latest/admin/release_notes/).
 - [Frequently Asked Questions](https://pyntc.readthedocs.io/en/latest/user/faq/).
 
