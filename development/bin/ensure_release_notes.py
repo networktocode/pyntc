@@ -38,9 +38,7 @@ def release_notes_pyproject_toml(version):
                 continue
             if in_towncrier_section:
                 if line.strip().startswith("filename"):
-                    new_pyproject_content.append(
-                        f'filename = "docs/admin/release_notes/version_{version}.md"'
-                    )
+                    new_pyproject_content.append(f'filename = "docs/admin/release_notes/version_{version}.md"')
                     in_towncrier_section = False  # Only replace the first occurrence
                 else:
                     new_pyproject_content.append(line)
@@ -60,11 +58,7 @@ def release_notes_pyproject_toml(version):
 def ensure_release_notes_file(version):
     """Ensure that the release notes file for the given version exists and is referenced in mkdocs.yml."""
     release_notes_file = (
-        Path(__file__).parent.parent.parent
-        / "docs"
-        / "admin"
-        / "release_notes"
-        / f"version_{version}.md"
+        Path(__file__).parent.parent.parent / "docs" / "admin" / "release_notes" / f"version_{version}.md"
     )
     if not release_notes_file.exists():
         # Create a new release notes file with a basic template from towncrier_header.txt
@@ -77,9 +71,7 @@ def ensure_mkdocs_version(version):
     """Ensure that mkdocs.yml includes the new release notes file in the navigation."""
     mkdocs_yml_file = Path(__file__).parent.parent.parent / "mkdocs.yml"
     mkdocs_yml_content = mkdocs_yml_file.read_text()
-    release_notes_nav_entry = (
-        f'          - v{version}: "admin/release_notes/version_{version}.md"\n'
-    )
+    release_notes_nav_entry = f'          - v{version}: "admin/release_notes/version_{version}.md"\n'
     if release_notes_nav_entry in mkdocs_yml_content:
         return
 
@@ -94,9 +86,7 @@ def ensure_mkdocs_version(version):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Ensure release notes exist for a given version."
-    )
+    parser = argparse.ArgumentParser(description="Ensure release notes exist for a given version.")
     parser.add_argument("--version", help="The version number (e.g. 2.2)")
     args = parser.parse_args()
     ensure_release_notes_file(args.version)
