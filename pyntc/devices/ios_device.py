@@ -37,6 +37,8 @@ RE_SHOW_REDUNDANCY = re.compile(
 )
 RE_REDUNDANCY_OPERATION_MODE = re.compile(r"^\s*Operating\s+Redundancy\s+Mode\s*=\s*(.+?)\s*$", re.M)
 RE_REDUNDANCY_STATE = re.compile(r"^\s*Current\s+Software\s+state\s*=\s*(.+?)\s*$", re.M)
+# The device can print progress and warnings before the line that reports an install failure.
+RE_INSTALL_FAILED = re.compile(r"^\s*FAILED:", re.M)
 SHOW_DIR_RETRY_COUNT = 5
 INSTALL_MODE_FILE_NAME = "packages.conf"
 # Schemes where IOS reads the credentials out of the URL and never prompts for them.
@@ -1105,7 +1107,7 @@ class IOSDevice(BaseDevice):
                     # Set a higher read_timeout and send it in
                     try:
                         install_message = self.show(command, read_timeout=read_timeout)
-                        if install_message.startswith("FAILED:"):
+                        if RE_INSTALL_FAILED.search(install_message):
                             log.error("Host %s: OS install error for image %s", self.host, image_name)
                             raise OSInstallError(
                                 hostname=self.hostname, desired_boot=image_name, detail=install_message
