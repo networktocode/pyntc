@@ -1,0 +1,1 @@
+Fixed `install_os` on IOS devices not raising `OSInstallError` when other output came before the `FAILED:` line of the install command.

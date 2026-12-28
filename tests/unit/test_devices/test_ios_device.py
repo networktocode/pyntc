@@ -1806,6 +1806,74 @@ def test_install_os_install_mode_failed(
     mock_wait_for_reboot.assert_called()
 
 
+# Test install mode upgrade raises when the device reports a failure after other output
+@mock.patch.object(IOSDevice, "install_mode", new_callable=mock.PropertyMock, return_value=True)
+@mock.patch.object(IOSDevice, "os_version", new_callable=mock.PropertyMock, return_value="17.09.04a")
+@mock.patch.object(IOSDevice, "hostname", new_callable=mock.PropertyMock, return_value="ntc-rtr01")
+@mock.patch.object(IOSDevice, "_image_booted", return_value=False)
+@mock.patch.object(IOSDevice, "set_boot_options")
+@mock.patch.object(IOSDevice, "show")
+@mock.patch.object(IOSDevice, "_wait_for_device_reboot")
+@mock.patch.object(IOSDevice, "_get_file_system", return_value="flash:")
+@mock.patch.object(IOSDevice, "reboot")
+def test_install_os_install_mode_failed_after_other_output(
+    mock_reboot,
+    mock_get_file_system,
+    mock_wait_for_reboot,
+    mock_show,
+    mock_set_boot_options,
+    mock_image_booted,
+    mock_hostname,
+    mock_os_version,
+    mock_install_mode,
+    ios_device,
+):
+    image_name = "cat9k_iosxe.17.06.04.SPA.bin"
+    failure = f"FAILED: add_activate_commit /mnt/sd3/user/{image_name} Wed Mar 19 19:41:29 UTC 2025"
+    mock_show.return_value = (
+        "install_add_activate_commit: START Wed Mar 19 19:41:29 UTC 2025\n"
+        "install_add: Adding IMG\n"
+        " [2] Switch 2 Warning!!! Image is being downgraded from 17.09.04a.0.6 to 17.06.04.0.4912.\n"
+        f"{failure}"
+    )
+
+    with pytest.raises(ios_module.OSInstallError) as err:
+        ios_device.install_os(image_name)
+
+    assert failure in err.value.message
+    mock_wait_for_reboot.assert_not_called()
+    mock_reboot.assert_not_called()
+
+
+# Test install mode upgrade does not mistake a successful install for a failure
+@mock.patch.object(IOSDevice, "install_mode", new_callable=mock.PropertyMock, return_value=True)
+@mock.patch.object(IOSDevice, "os_version", new_callable=mock.PropertyMock, return_value="17.06.04")
+@mock.patch.object(IOSDevice, "_image_booted", side_effect=[False, True])
+@mock.patch.object(IOSDevice, "set_boot_options")
+@mock.patch.object(IOSDevice, "show")
+@mock.patch.object(IOSDevice, "_wait_for_device_reboot")
+@mock.patch.object(IOSDevice, "_get_file_system", return_value="flash:")
+def test_install_os_install_mode_success_output(
+    mock_get_file_system,
+    mock_wait_for_reboot,
+    mock_show,
+    mock_set_boot_options,
+    mock_image_booted,
+    mock_os_version,
+    mock_install_mode,
+    ios_device,
+):
+    image_name = "cat9k_iosxe.17.09.04a.SPA.bin"
+    mock_show.return_value = (
+        "install_add_activate_commit: START Wed Mar 19 19:41:29 UTC 2025\n"
+        "install_add: Adding IMG\n"
+        f"SUCCESS: install_add_activate_commit /flash/{image_name} Wed Mar 19 19:55:02 UTC 2025"
+    )
+
+    assert ios_device.install_os(image_name) is True
+    mock_wait_for_reboot.assert_called_once()
+
+
 # Test install mode upgrade falls back to the legacy command and completes successfully
 @mock.patch.object(IOSDevice, "install_mode", new_callable=mock.PropertyMock)
 @mock.patch.object(IOSDevice, "os_version", new_callable=mock.PropertyMock)
